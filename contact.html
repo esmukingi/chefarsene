@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chef Arsene · Contact</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- RESET & VARIABLES (same as homepage) ---------- */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --deep-ebony: #1a1a1a;
+      --warm-ivory: #faf7f2;
+      --pure-white: #ffffff;
+      --soft-gold: #c6a15b;
+      --charcoal-light: #2e2e2e;
+      --text-dark: #1e1e1e;
+      --text-light: #f5f5f5;
+      --border-soft: rgba(0,0,0,0.05);
+      --shadow-elevation: 0 20px 40px -10px rgba(0,0,0,0.2);
+      --transition-smooth: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      --font-heading: 'Cormorant Garamond', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    body {
+      background-color: var(--warm-ivory);
+      color: var(--text-dark);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4, .heading-serif { font-family: var(--font-heading); font-weight: 400; letter-spacing: -0.02em; }
+    h2 {
+      font-size: 3rem;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 1rem;
+      display: inline-block;
+    }
+    .section-subhead {
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--soft-gold);
+      margin-bottom: 0.5rem;
+    }
+    .container { max-width: 1440px; margin: 0 auto; padding: 0 3rem; }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.8rem;
+      background: transparent;
+      border: 1px solid var(--soft-gold);
+      color: var(--soft-gold);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--soft-gold);
+      transition: left 0.3s;
+      z-index: -1;
+    }
+    .btn:hover { color: var(--deep-ebony); }
+    .btn:hover::before { left: 0; }
+
+    /* ---------- HEADER (same as homepage) ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(250, 247, 242, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(198, 161, 91, 0.2);
+      padding: 1.2rem 3rem;
+      z-index: 100;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .logo a {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--deep-ebony);
+    }
+    .nav-list {
+      display: flex;
+      gap: 3.5rem;
+      list-style: none;
+    }
+    .nav-list a {
+      text-decoration: none;
+      color: var(--deep-ebony);
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-list a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--soft-gold);
+      transition: width 0.2s;
+    }
+    .nav-list a:hover::after,
+    .nav-list a.active::after { width: 100%; }
+    .nav-list a.active { color: var(--soft-gold); }
+    .header-icons {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .header-icons a { color: var(--deep-ebony); font-size: 1.1rem; transition: color 0.2s; }
+    .header-icons a:hover { color: var(--soft-gold); }
+    .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--deep-ebony); }
+
+    /* ---------- PAGE HEADER ---------- */
+    .page-header {
+      padding: 6rem 0 3rem;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 4rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      color: var(--deep-ebony);
+    }
+    .page-header p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    /* ---------- CONTACT CARDS SECTION ---------- */
+    .contact-cards {
+      padding: 3rem 0 5rem;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .contact-card {
+      background: var(--pure-white);
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-elevation);
+      transition: var(--transition-smooth);
+      border-radius: 4px;
+    }
+    .contact-card:hover {
+      transform: translateY(-8px);
+    }
+    .card-icon {
+      font-size: 3rem;
+      color: var(--soft-gold);
+      margin-bottom: 1.5rem;
+    }
+    .card-title {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--deep-ebony);
+    }
+    .card-link {
+      display: inline-block;
+      color: var(--soft-gold);
+      text-decoration: none;
+      font-size: 1rem;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .card-link:hover {
+      border-bottom-color: var(--soft-gold);
+    }
+
+    /* ---------- CONTACT FORM & INFO ---------- */
+    .contact-details {
+      padding: 5rem 0;
+      background: var(--pure-white);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .info-icon {
+      font-size: 1.5rem;
+      color: var(--soft-gold);
+      min-width: 2rem;
+    }
+    .info-text h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      color: var(--deep-ebony);
+    }
+    .info-text p, .info-text a {
+      color: #666;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .info-text a:hover {
+      color: var(--soft-gold);
+    }
+    .map-placeholder {
+      width: 100%;
+      height: 250px;
+      background: #eaeaea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      border-radius: 4px;
+      margin-top: 2rem;
+      border: 1px solid var(--border-soft);
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.3rem;
+      color: #555;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 0;
+      border: none;
+      border-bottom: 1px solid #ccc;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-bottom-color: var(--soft-gold);
+    }
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .contact-form button {
+      margin-top: 1rem;
+      width: 100%;
+      background: var(--soft-gold);
+      color: var(--deep-ebony);
+      border: none;
+      padding: 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .contact-form button:hover {
+      background: var(--deep-ebony);
+      color: var(--pure-white);
+    }
+
+    /* ---------- FOOTER (same) ---------- */
+    .site-footer {
+      background: var(--deep-ebony);
+      color: #ccc;
+      padding: 5rem 3rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 4rem;
+    }
+    .footer-col p { font-size: 0.95rem; line-height: 1.7; margin: 1.5rem 0; color: #999; }
+    .footer-logo { font-family: var(--font-heading); font-size: 2rem; color: var(--pure-white); }
+    .footer-col h4 { color: var(--pure-white); font-weight: 400; letter-spacing: 0.15em; margin-bottom: 1.5rem; font-size: 1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.8rem; }
+    .footer-col a { color: #999; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--soft-gold); }
+    .newsletter-input {
+      display: flex;
+      border-bottom: 1px solid #444;
+      padding-bottom: 0.5rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .newsletter-input input {
+      background: transparent; border: none; color: white; padding: 0.5rem 0; width: 100%; outline: none; font-family: var(--font-body);
+    }
+    .newsletter-input button {
+      background: none; border: none; color: white; cursor: pointer; font-size: 1.2rem; transition: color 0.2s;
+    }
+    .newsletter-input button:hover { color: var(--soft-gold); }
+    .social-links { display: flex; gap: 1.5rem; margin-top: 1.5rem; }
+    .social-links a { color: #999; font-size: 1.2rem; }
+    .copyright {
+      text-align: center;
+      padding-top: 4rem;
+      font-size: 0.8rem;
+      color: #666;
+      border-top: 1px solid #333;
+      margin-top: 4rem;
+    }
+
+    /* ---------- CURSOR (special detail) ---------- */
+    * { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="28" viewBox="0 0 24 28"><path fill="%23c6a15b" d="M14 4v8h2V4h-2zm-6 0v8h2V4H8zm10 2v6h2V6h-2zM4 6v6h2V6H4zm16 4v10h-4v4h-4v-4h-4v4H8v-4H4V10h16z"/></svg>') 4 4, auto; }
+    a, button, .btn, .contact-card, .info-item { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path fill="%23c6a15b" d="M20 8v8h2V8h-2zm-8 0v8h2V8h-2zm10 2v6h2v-6h-2zM6 8v8h2V8H6zm16 4v6h-4v4h-4v-4h-4v4h-4v-4H6V12h16z"/></svg>') 8 8, pointer; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media screen and (max-width: 1024px) {
+      .container { padding: 0 2rem; }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    }
+    @media screen and (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-list {
+        position: fixed; top: 70px; left: 0; width: 100%; background: var(--warm-ivory);
+        backdrop-filter: blur(12px); flex-direction: column; align-items: center; padding: 2.5rem 0; gap: 2rem;
+        transform: translateY(-150%); opacity: 0; transition: transform 0.4s ease, opacity 0.3s; pointer-events: none;
+        border-bottom: 1px solid var(--border-soft); z-index: 99;
+      }
+      .nav-list.active { transform: translateY(0); opacity: 1; pointer-events: all; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .page-header h1 { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo"><a href="index.html">Chef Arsene</a></div>
+      <ul class="nav-list" id="mainNav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="signature.html">Signature Dishes</a></li>
+        <li><a href="events.html">Private Events</a></li>
+        <li><a href="press.html">Press</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <div class="header-icons">
+        <a href="#" id="searchIcon"><i class="fas fa-search"></i></a>
+        <a href="#" id="bookmarkIcon"><i class="fas fa-bookmark"></i></a>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page header -->
+    <div class="page-header">
+      <div class="container">
+        <span class="section-subhead">Get in touch</span>
+        <h1>Contact Chef Arsene</h1>
+        <p>For private dining inquiries, event bookings, or media collaborations — we’d love to hear from you.</p>
+      </div>
+    </div>
+
+    <!-- Contact cards (Email, Instagram, WhatsApp) -->
+    <section class="contact-cards container">
+      <div class="cards-grid">
+        <!-- Email Card -->
+        <div class="contact-card">
+          <div class="card-icon"><i class="fas fa-envelope"></i></div>
+          <h3 class="card-title">Email</h3>
+          <a href="mailto:contact@chefarsene.com" class="card-link">contact@chefarsene.com</a>
+        </div>
+        <!-- Instagram Card -->
+        <div class="contact-card">
+          <div class="card-icon"><i class="fab fa-instagram"></i></div>
+          <h3 class="card-title">Instagram</h3>
+          <a href="https://instagram.com/chefarsene" target="_blank" class="card-link">@chefarsene</a>
+        </div>
+        <!-- WhatsApp Card -->
+        <div class="contact-card">
+          <div class="card-icon"><i class="fab fa-whatsapp"></i></div>
+          <h3 class="card-title">WhatsApp</h3>
+          <a href="https://wa.me/250780000000" target="_blank" class="card-link">+250 780 000 000</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact details and form -->
+    <section class="contact-details">
+      <div class="container contact-grid">
+        <!-- Left: information -->
+        <div>
+          <h2>Studio & inquiries</h2>
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="info-text">
+              <h3>Location</h3>
+              <p>Kigali, Rwanda<br>Available worldwide</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="info-text">
+              <h3>Phone</h3>
+              <p><a href="tel:+250780000000">+250 780 000 000</a></p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-clock"></i></div>
+            <div class="info-text">
+              <h3>Response time</h3>
+              <p>Within 24 hours</p>
+            </div>
+          </div>
+          <div class="map-placeholder">
+            <i class="fas fa-map" style="margin-right: 0.5rem;"></i> Map of Kigali
+          </div>
+        </div>
+        <!-- Right: contact form -->
+        <div>
+          <h2>Send a message</h2>
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject">
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit">Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="footer-logo">Chef Arsene</div>
+        <p>Redefining Rwandan gastronomy for the world. Available for select private events and collaborations.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="signature.html">Signature dishes</a></li>
+          <li><a href="events.html">Private events</a></li>
+          <li><a href="press.html">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Booking</a></li>
+          <li><a href="#">Media inquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Receive seasonal menus and event announcements.</p>
+        <div class="newsletter-input">
+          <input type="email" placeholder="Your email">
+          <button><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 Chef Arsene — all rights reserved. Designed with 20 years of craft.
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          mainNav.classList.toggle('active');
+          const icon = menuToggle.querySelector('i');
+          if (icon) { icon.classList.toggle('fa-bars'); icon.classList.toggle('fa-times'); }
+        });
+        mainNav.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mainNav.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            if (icon && icon.classList.contains('fa-times')) { icon.classList.remove('fa-times'); icon.classList.add('fa-bars'); }
+          });
+        });
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 768) {
+            mainNav.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            if (icon && icon.classList.contains('fa-times')) { icon.classList.remove('fa-times'); icon.classList.add('fa-bars'); }
+          }
+        });
+      }
+      const searchIcon = document.getElementById('searchIcon');
+      const bookmarkIcon = document.getElementById('bookmarkIcon');
+      const msg = "Precision in every detail.";
+      if (searchIcon) searchIcon.addEventListener('click', (e) => { e.preventDefault(); alert(msg); });
+      if (bookmarkIcon) bookmarkIcon.addEventListener('click', (e) => { e.preventDefault(); alert(msg); });
+
+      // Contact form submission demo
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('Thank you for reaching out. Chef Arsene\'s team will respond within 24 hours.');
+          contactForm.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

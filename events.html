@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chef Arsene · Private Events</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- RESET & VARIABLES (same as homepage) ---------- */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --deep-ebony: #1a1a1a;
+      --warm-ivory: #faf7f2;
+      --pure-white: #ffffff;
+      --soft-gold: #c6a15b;
+      --charcoal-light: #2e2e2e;
+      --text-dark: #1e1e1e;
+      --text-light: #f5f5f5;
+      --border-soft: rgba(0,0,0,0.05);
+      --shadow-elevation: 0 20px 40px -10px rgba(0,0,0,0.2);
+      --transition-smooth: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      --font-heading: 'Cormorant Garamond', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    body {
+      background-color: var(--warm-ivory);
+      color: var(--text-dark);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4, .heading-serif { font-family: var(--font-heading); font-weight: 400; letter-spacing: -0.02em; }
+    h2 {
+      font-size: 3rem;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 1rem;
+      display: inline-block;
+    }
+    .section-subhead {
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--soft-gold);
+      margin-bottom: 0.5rem;
+    }
+    .container { max-width: 1440px; margin: 0 auto; padding: 0 3rem; }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.8rem;
+      background: transparent;
+      border: 1px solid var(--soft-gold);
+      color: var(--soft-gold);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--soft-gold);
+      transition: left 0.3s;
+      z-index: -1;
+    }
+    .btn:hover { color: var(--deep-ebony); }
+    .btn:hover::before { left: 0; }
+
+    /* ---------- HEADER (same as homepage) ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(250, 247, 242, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(198, 161, 91, 0.2);
+      padding: 1.2rem 3rem;
+      z-index: 100;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .logo a {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--deep-ebony);
+    }
+    .nav-list {
+      display: flex;
+      gap: 3.5rem;
+      list-style: none;
+    }
+    .nav-list a {
+      text-decoration: none;
+      color: var(--deep-ebony);
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-list a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--soft-gold);
+      transition: width 0.2s;
+    }
+    .nav-list a:hover::after,
+    .nav-list a.active::after { width: 100%; }
+    .nav-list a.active { color: var(--soft-gold); }
+    .header-icons {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .header-icons a { color: var(--deep-ebony); font-size: 1.1rem; transition: color 0.2s; }
+    .header-icons a:hover { color: var(--soft-gold); }
+    .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--deep-ebony); }
+
+    /* ---------- PAGE HEADER ---------- */
+    .page-header {
+      padding: 6rem 0 3rem;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 4rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      color: var(--deep-ebony);
+    }
+    .page-header p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    /* ---------- SERVICE SECTIONS ---------- */
+    .service-section {
+      padding: 5rem 0;
+    }
+    .service-section.alternate {
+      background: var(--pure-white);
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .service-text h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .service-text p {
+      color: #555;
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    .service-features {
+      list-style: none;
+      margin: 2rem 0;
+    }
+    .service-features li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      color: #444;
+    }
+    .service-features i {
+      color: var(--soft-gold);
+      width: 1.5rem;
+      font-size: 1.2rem;
+    }
+    .service-image {
+      overflow: hidden;
+      border-radius: 4px;
+      box-shadow: var(--shadow-elevation);
+    }
+    .service-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s;
+    }
+    .service-image:hover img {
+      transform: scale(1.02);
+    }
+
+    /* ---------- EVENT GALLERY ---------- */
+    .gallery-section {
+      padding: 5rem 0;
+      background: var(--deep-ebony);
+      color: var(--pure-white);
+    }
+    .gallery-section h2 {
+      color: var(--pure-white);
+      border-bottom-color: rgba(255,255,255,0.1);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .gallery-item {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+      filter: grayscale(30%);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.02);
+      filter: grayscale(0%);
+    }
+
+    /* ---------- CTA SECTION ---------- */
+    .cta-section {
+      padding: 6rem 0;
+      text-align: center;
+      background: var(--warm-ivory);
+    }
+    .cta-section h2 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      border-bottom: none;
+    }
+    .cta-section p {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      color: #666;
+    }
+
+    /* ---------- FOOTER (same) ---------- */
+    .site-footer {
+      background: var(--deep-ebony);
+      color: #ccc;
+      padding: 5rem 3rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 4rem;
+    }
+    .footer-col p { font-size: 0.95rem; line-height: 1.7; margin: 1.5rem 0; color: #999; }
+    .footer-logo { font-family: var(--font-heading); font-size: 2rem; color: var(--pure-white); }
+    .footer-col h4 { color: var(--pure-white); font-weight: 400; letter-spacing: 0.15em; margin-bottom: 1.5rem; font-size: 1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.8rem; }
+    .footer-col a { color: #999; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--soft-gold); }
+    .newsletter-input {
+      display: flex;
+      border-bottom: 1px solid #444;
+      padding-bottom: 0.5rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .newsletter-input input {
+      background: transparent; border: none; color: white; padding: 0.5rem 0; width: 100%; outline: none; font-family: var(--font-body);
+    }
+    .newsletter-input button {
+      background: none; border: none; color: white; cursor: pointer; font-size: 1.2rem; transition: color 0.2s;
+    }
+    .newsletter-input button:hover { color: var(--soft-gold); }
+    .social-links { display: flex; gap: 1.5rem; margin-top: 1.5rem; }
+    .social-links a { color: #999; font-size: 1.2rem; }
+    .copyright {
+      text-align: center;
+      padding-top: 4rem;
+      font-size: 0.8rem;
+      color: #666;
+      border-top: 1px solid #333;
+      margin-top: 4rem;
+    }
+
+    /* ---------- CURSOR (special detail) ---------- */
+    * { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="28" viewBox="0 0 24 28"><path fill="%23c6a15b" d="M14 4v8h2V4h-2zm-6 0v8h2V4H8zm10 2v6h2V6h-2zM4 6v6h2V6H4zm16 4v10h-4v4h-4v-4h-4v4H8v-4H4V10h16z"/></svg>') 4 4, auto; }
+    a, button, .btn, .service-image, .gallery-item { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path fill="%23c6a15b" d="M20 8v8h2V8h-2zm-8 0v8h2V8h-2zm10 2v6h2v-6h-2zM6 8v8h2V8H6zm16 4v6h-4v4h-4v-4h-4v4h-4v-4H6V12h16z"/></svg>') 8 8, pointer; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media screen and (max-width: 1024px) {
+      .container { padding: 0 2rem; }
+      .service-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .service-image { order: -1; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    }
+    @media screen and (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-list {
+        position: fixed; top: 70px; left: 0; width: 100%; background: var(--warm-ivory);
+        backdrop-filter: blur(12px); flex-direction: column; align-items: center; padding: 2.5rem 0; gap: 2rem;
+        transform: translateY(-150%); opacity: 0; transition: transform 0.4s ease, opacity 0.3s; pointer-events: none;
+        border-bottom: 1px solid var(--border-soft); z-index: 99;
+      }
+      .nav-list.active { transform: translateY(0); opacity: 1; pointer-events: all; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .page-header h1 { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo"><a href="index.html">Chef Arsene</a></div>
+      <ul class="nav-list" id="mainNav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="signature.html">Signature Dishes</a></li>
+        <li><a href="events.html" class="active">Private Events</a></li>
+        <li><a href="press.html">Press</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="header-icons">
+        <a href="#" id="searchIcon"><i class="fas fa-search"></i></a>
+        <a href="#" id="bookmarkIcon"><i class="fas fa-bookmark"></i></a>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page header -->
+    <div class="page-header">
+      <div class="container">
+        <span class="section-subhead">Experiences</span>
+        <h1>Private dining & events</h1>
+        <p>Whether an intimate dinner or a grand celebration, Chef Arsene creates unforgettable culinary moments.</p>
+      </div>
+    </div>
+
+    <!-- Private Dining Section -->
+    <section class="service-section">
+      <div class="container service-grid">
+        <div class="service-text">
+          <span class="section-subhead">Intimate gatherings</span>
+          <h2>Private dining</h2>
+          <p>Designed for those who appreciate exclusivity. Chef Arsene will curate a bespoke menu for you and your guests in the setting of your choice—your home, a private villa, or a hidden venue.</p>
+          <ul class="service-features">
+            <li><i class="fas fa-utensils"></i> Personalized tasting menu (6–12 courses)</li>
+            <li><i class="fas fa-wine-glass-alt"></i> Wine pairings by a sommelier</li>
+            <li><i class="fas fa-users"></i> 2–20 guests</li>
+            <li><i class="fas fa-calendar-check"></i> Available worldwide</li>
+          </ul>
+          <a href="contact.html" class="btn">Inquire about private dining</a>
+        </div>
+        <div class="service-image">
+          <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?q=80&w=2071&auto=format&fit=crop" alt="Private dining table" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Events Section (alternate background) -->
+    <section class="service-section alternate">
+      <div class="container service-grid">
+        <div class="service-image">
+          <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=2069&auto=format&fit=crop" alt="Event catering" loading="lazy">
+        </div>
+        <div class="service-text">
+          <span class="section-subhead">Celebrations & corporate</span>
+          <h2>Events catering</h2>
+          <p>From milestone birthdays to company galas, Chef Arsene brings his signature elegance to larger gatherings. We handle everything—from menu design to on‑site execution.</p>
+          <ul class="service-features">
+            <li><i class="fas fa-glass-cheers"></i> Custom multi‑course menus or buffets</li>
+            <li><i class="fas fa-music"></i> Full service staff & coordination</li>
+            <li><i class="fas fa-users"></i> 20–200 guests</li>
+            <li><i class="fas fa-truck"></i> Equipment & logistics included</li>
+          </ul>
+          <a href="contact.html" class="btn">Plan your event</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Gallery -->
+    <section class="gallery-section">
+      <div class="container">
+        <span class="section-subhead">Recent moments</span>
+        <h2>A taste of our events</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop" alt="Event 1" loading="lazy"></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=2070&auto=format&fit=crop" alt="Event 2" loading="lazy"></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=2070&auto=format&fit=crop" alt="Event 3" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="cta-section">
+      <div class="container">
+        <h2>Let's create something memorable</h2>
+        <p>Tell us about your vision—we'll handle the rest.</p>
+        <a href="contact.html" class="btn">Start the conversation</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="footer-logo">Chef Arsene</div>
+        <p>Redefining Rwandan gastronomy for the world. Available for select private events and collaborations.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="signature.html">Signature dishes</a></li>
+          <li><a href="events.html">Private events</a></li>
+          <li><a href="press.html">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Booking</a></li>
+          <li><a href="#">Media inquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Receive seasonal menus and event announcements.</p>
+        <div class="newsletter-input">
+          <input type="email" placeholder="Your email">
+          <button><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 Chef Arsene — all rights reserved. Designed with 20 years of craft.
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          mainNav.classList.toggle('active');
+          const icon = menuToggle.querySelector('i');
+          if (icon) { icon.classList.toggle('fa-bars'); icon.classList.toggle('fa-times'); }
+        });
+        mainNav.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mainNav.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            if (icon && icon.classList.contains('fa-times')) { icon.classList.remove('fa-times'); icon.classList.add('fa-bars'); }
+          });
+        });
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 768) {
+            mainNav.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            if (icon && icon.classList.contains('fa-times')) { icon.classList.remove('fa-times'); icon.classList.add('fa-bars'); }
+          }
+        });
+      }
+      const searchIcon = document.getElementById('searchIcon');
+      const bookmarkIcon = document.getElementById('bookmarkIcon');
+      const msg = "Precision in every detail.";
+      if (searchIcon) searchIcon.addEventListener('click', (e) => { e.preventDefault(); alert(msg); });
+      if (bookmarkIcon) bookmarkIcon.addEventListener('click', (e) => { e.preventDefault(); alert(msg); });
+    })();
+  </script>
+</body>
+</html>
